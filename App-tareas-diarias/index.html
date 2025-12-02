@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Panel diario: Oración • Gym • Finanzas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #111827;
+      --accent-purple: #7c3aed;
+      --accent-purple-soft: #a855f7;
+      --accent-purple-light: #e9d5ff;
+      --accent-green: #22c55e;
+      --accent-yellow: #eab308;
+      --accent-red: #f97316;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --gray-soft: #e5e7eb;
+      --gray-medium: #4b5563;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1f2937 0, #020617 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow:
+        0 24px 60px rgba(15, 23, 42, 0.9),
+        0 0 0 1px rgba(148, 163, 184, 0.1);
+      padding: 16px 16px 20px;
+      backdrop-filter: blur(16px);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .header-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .header-title h1 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .header-title span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .header-badge {
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(129, 140, 248, 0.7);
+      background: radial-gradient(circle at top left, rgba(129, 140, 248, 0.4), transparent 60%);
+      color: #e5e7eb;
+      white-space: nowrap;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      padding: 4px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      margin-bottom: 12px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border-radius: 999px;
+      border: none;
+      padding: 6px 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.18s ease-out;
+    }
+
+    .tab-btn.active {
+      background: radial-gradient(circle at top, rgba(129, 140, 248, 0.9), rgba(76, 29, 149, 0.95));
+      color: #f9fafb;
+      box-shadow: 0 7px 18px rgba(88, 28, 135, 0.75);
+    }
+
+    .tab-btn:not(.active):hover {
+      background: rgba(15, 23, 42, 0.95);
+      color: #e5e7eb;
+    }
+
+    .view {
+      display: none;
+      border-radius: 18px;
+      padding: 12px;
+      background: radial-gradient(circle at top left, rgba(76, 29, 149, 0.25), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      min-height: 340px;
+    }
+
+    .view.active { display: block; }
+
+    .view-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .view-header h2 {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .view-header span {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(107, 114, 128, 0.7);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .section-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #e5e7eb;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .label-pill {
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 0.6rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--text-muted);
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .day-btn {
+      border-radius: 12px;
+      padding: 6px 0;
+      border: 1px solid rgba(55, 65, 81, 0.85);
+      font-size: 0.7rem;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      transition: all 0.17s ease-out;
+    }
+
+    .day-btn .day-icon { font-size: 0.85rem; }
+
+    .day-current {
+      background: radial-gradient(circle at top, #a855f7, #4c1d95);
+      color: #f9fafb;
+      border-color: rgba(216, 180, 254, 0.9);
+      box-shadow: 0 10px 22px rgba(76, 29, 149, 0.7);
+    }
+
+    .day-completed {
+      background: radial-gradient(circle at bottom, rgba(34, 197, 94, 0.96), rgba(15, 118, 110, 0.95));
+      color: #ecfdf5;
+      border-color: rgba(74, 222, 128, 0.95);
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.8);
+    }
+
+    .day-future {
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--gray-medium);
+      border-style: dashed;
+    }
+
+    .card {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 64, 175, 0.96));
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 10px 10px 12px;
+      margin-top: 6px;
+    }
+
+    .card h3 {
+      font-size: 0.86rem;
+      margin-bottom: 4px;
+    }
+
+    .card p {
+      font-size: 0.76rem;
+      line-height: 1.4;
+      margin-top: 3px;
+    }
+
+    .card small {
+      font-size: 0.7rem;
+      color: #e5e7eb;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: none;
+      padding: 7px 10px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      background: radial-gradient(circle at top, #22c55e, #16a34a);
+      color: #ecfdf5;
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.75);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    /* Finanzas */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 6px;
+      font-size: 0.7rem;
+    }
+
+    .input {
+      border-radius: 10px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+      padding: 6px 7px;
+      color: #e5e7eb;
+      font-size: 0.7rem;
+      width: 100%;
+      outline: none;
+    }
+
+    .input::placeholder { color: #6b7280; }
+
+    .cat-locked {
+      background: rgba(15, 23, 42, 0.7);
+      color: #6b7280;
+    }
+
+    .finance-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .finance-side {
+      border-radius: 12px;
+      padding: 6px 7px;
+      background: radial-gradient(circle at top, rgba(34, 197, 94, 0.15), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(55, 65, 81, 0.95);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      min-height: 120px;
+    }
+
+    .cat-emoji { font-size: 1.8rem; }
+
+    .warning {
+      font-size: 0.65rem;
+      color: #fed7aa;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .warning.visible { display: block; }
+
+    #finance-percent {
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(234, 179, 8, 0.9);
+      background: rgba(24, 24, 27, 0.96);
+      color: #facc15;
+      margin-top: 3px;
+    }
+
+    @media (max-width: 480px) {
+      .app-shell { border-radius: 20px; padding: 12px 12px 16px; }
+      .view { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <div class="header-title">
+        <h1>Panel diario</h1>
+        <span>Oración • Ejercicio • Finanzas del hogar</span>
+      </div>
+      <div class="header-badge">🧠 Hábitos en construcción</div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="prayer">🙏 Oración</button>
+      <button class="tab-btn" data-tab="gym">💪 Gym Stephy</button>
+      <button class="tab-btn" data-tab="finance">🐱 Gastos casa</button>
+    </nav>
+
+    <!-- ORACIONES -->
+    <section class="view active" id="view-prayer">
+      <div class="view-header">
+        <div>
+          <h2>Oración del día</h2>
+          <span>Un versículo, una guía, un paso más.</span>
+        </div>
+        <span class="pill">Racha: <span id="prayer-streak">0</span> días</span>
+      </div>
+
+      <div class="section-title">
+        <span>Días del plan</span>
+        <span class="label-pill">Tocá un día para ver la oración</span>
+      </div>
+      <div class="days-grid" id="prayer-days-grid"></div>
+
+      <article class="card">
+        <h3 id="prayer-title">Elegí un día para comenzar</h3>
+        <p id="prayer-verse">Tu versículo va a aparecer acá.</p>
+        <p id="prayer-body">Cuando toques un día disponible vas a ver reflexión + aplicación práctica.</p>
+        <button class="btn" id="prayer-complete-btn" disabled>Marcar día como completado ✅</button>
+        <small id="prayer-status">Los días completados se pintan en lavanda con ⭐.</small>
+      </article>
+    </section>
+
+    <!-- GYM -->
+    <section class="view" id="view-gym">
+      <div class="view-header">
+        <div>
+          <h2>Gym Stephy</h2>
+          <span>Rutina simple para ir sumando resultados.</span>
+        </div>
+        <span class="pill">Racha: <span id="gym-streak">0</span> días</span>
+      </div>
+
+      <div class="section-title">
+        <span>Semana de entrenamiento</span>
+        <span class="label-pill">Los días hechos se ven en verde</span>
+      </div>
+      <div class="days-grid" id="gym-days-grid"></div>
+
+      <article class="card">
+        <h3 id="gym-title">Tocá un día para ver la rutina</h3>
+        <p id="gym-meta">Ejemplo: Día 1 cola, día 2 brazos…</p>
+        <p id="gym-body">Acá va la rutina sugerida y el tip técnico del día.</p>
+        <button class="btn" id="gym-complete-btn" disabled>Marcar rutina hecha 🔥</button>
+        <small id="gym-status">Los días completados se pintan de verde y muestran su icono.</small>
+      </article>
+    </section>
+
+    <!-- FINANZAS -->
+    <section class="view" id="view-finance">
+      <div class="view-header">
+        <div>
+          <h2>Gastos del hogar</h2>
+          <span>Tu plata, tus decisiones… con un gato opinando.</span>
+        </div>
+        <span class="pill">Modo presupuesto guiado 🐱</span>
+      </div>
+
+      <div class="finance-grid">
+        <div>
+          <div class="field-group">
+            <label for="budget-input">Presupuesto del mes</label>
+            <input id="budget-input" class="input" type="number" min="0" placeholder="Ej: 250000" />
+          </div>
+          <div class="field-group">
+            <label>Servicios</label>
+            <input id="services-input" class="input cat-locked" type="number" min="0" placeholder="Tenés que cargar presupuesto antes" />
+          </div>
+          <div class="field-group">
+            <label>Sueños y metas</label>
+            <input id="dreams-input" class="input cat-locked" type="number" min="0" placeholder="Tenés que cargar presupuesto antes" />
+          </div>
+          <div class="field-group">
+            <label>Deudas y compromisos</label>
+            <input id="debts-input" class="input cat-locked" type="number" min="0" placeholder="Tenés que cargar presupuesto antes" />
+          </div>
+          <div class="field-group">
+            <label>Actividad diaria Stephy</label>
+            <input id="stephy-input" class="input cat-locked" type="number" min="0" placeholder="Tenés que cargar presupuesto antes" />
+          </div>
+          <p class="warning" id="budget-warning">Primero debés agregar un valor en Presupuesto del mes.</p>
+        </div>
+
+        <div class="finance-side">
+          <div class="cat-emoji" id="cat-emoji">😺</div>
+          <small id="finance-status">El gato mira tus números…</small>
+          <small id="finance-message">
+            Si el sueldo rinde bien, el gato baila. Si todo se va en gastos, se pone triste.
+          </small>
+          <div id="finance-percent">Uso del sueldo: 0%</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // -------- TABS --------
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const views = {
+      prayer: document.getElementById("view-prayer"),
+      gym: document.getElementById("view-gym"),
+      finance: document.getElementById("view-finance"),
+    };
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        tabButtons.forEach((b) => b.classList.toggle("active", b === btn));
+        Object.entries(views).forEach(([id, el]) => {
+          el.classList.toggle("active", id === tab);
+        });
+      });
+    });
+
+    // -------- ESTADO GENERAL --------
+    const PRAYER_CURRENT_DAY = 5;
+    const GYM_CURRENT_DAY = 5;
+
+    const prayerState = { completedDays: new Set(), currentDay: null };
+    const gymState = { completedDays: new Set(), currentDay: null };
+
+    // -------- DATOS ORACIONES --------
+    const prayerDaysData = [
+      {
+        day: 1,
+        title: "Día 1 · Confianza en medio del caos",
+        verse: "Éxodo 14:13 – «No teman. Manténganse firmes…»",
+        reflection:
+          "Hay días donde todo parece trabado, pero Dios no se olvidó del camino.",
+        application:
+          "Hoy, en vez de pelear con todo, respirá hondo y decile: «Dios, muéstrame qué paso sí puedo dar hoy»."
+      },
+      {
+        day: 2,
+        title: "Día 2 · Avanzar aunque dé miedo",
+        verse: "Éxodo 14:15 – «Dile al pueblo que marche.»",
+        reflection:
+          "La fe no es ausencia de miedo, es dar un paso aunque el miedo grite fuerte.",
+        application:
+          "Elegí una cosa que venís postergando y avanzá aunque no esté todo perfecto."
+      },
+      {
+        day: 3,
+        title: "Día 3 · Dios abre caminos raros",
+        verse: "Éxodo 14:21",
+        reflection:
+          "Dios no siempre hace las cosas como vos esperás. A veces el milagro es que el mar se abra en dos.",
+        application:
+          "Pedile hoy a Dios creatividad para resolver algo de una forma distinta."
+      },
+      {
+        day: 4,
+        title: "Día 4 · Dejar lo que te persigue",
+        verse: "Éxodo 14:27",
+        reflection:
+          "Hay cosas que no pueden ir con vos a la próxima temporada.",
+        application:
+          "Preguntate: «¿Qué hábito o pensamiento ya no suma y debo soltar?»."
+      },
+      {
+        day: 5,
+        title: "Día 5 · Recordar quién pelea por vos",
+        verse: "Éxodo 14:14 – «El Señor peleará por ustedes…»",
+        reflection:
+          "No todo se resuelve con más fuerza. A veces la victoria es descansar en que no estás solo.",
+        application:
+          "Tomate 5 minutos hoy para decir: «Dios, confío en que estás peleando por mí»."
+      }
+    ];
+
+    const prayerDaysGrid = document.getElementById("prayer-days-grid");
+    const prayerTitleEl = document.getElementById("prayer-title");
+    const prayerVerseEl = document.getElementById("prayer-verse");
+    const prayerBodyEl = document.getElementById("prayer-body");
+    const prayerCompleteBtn = document.getElementById("prayer-complete-btn");
+    const prayerStatusEl = document.getElementById("prayer-status");
+    const prayerStreakEl = document.getElementById("prayer-streak");
+
+    function renderPrayerDays() {
+      prayerDaysGrid.innerHTML = "";
+      for (let day = 1; day <= 7; day++) {
+        const btn = document.createElement("button");
+        btn.className = "day-btn";
+        btn.dataset.day = day;
+        btn.innerHTML = `
+          <span>Día ${day}</span>
+          <span class="day-icon"></span>
+        `;
+        const iconSpan = btn.querySelector(".day-icon");
+
+        if (prayerState.completedDays.has(day)) {
+          btn.classList.add("day-completed");
+          iconSpan.textContent = "⭐";
+        } else if (day === PRAYER_CURRENT_DAY) {
+          btn.classList.add("day-current");
+          iconSpan.textContent = "✨";
+        } else if (day > PRAYER_CURRENT_DAY) {
+          btn.classList.add("day-future");
+          iconSpan.textContent = "🔒";
+        }
+
+        btn.addEventListener("click", () => handlePrayerDayClick(day));
+        prayerDaysGrid.appendChild(btn);
+      }
+      prayerStreakEl.textContent = prayerState.completedDays.size;
+    }
+
+    function handlePrayerDayClick(day) {
+      if (day > PRAYER_CURRENT_DAY) {
+        alert("Esa oración todavía no está disponible.");
+        return;
+      }
+      const data = prayerDaysData.find((d) => d.day === day);
+      prayerState.currentDay = day;
+
+      if (data) {
+        prayerTitleEl.textContent = data.title;
+        prayerVerseEl.textContent = data.verse;
+        prayerBodyEl.innerHTML =
+          "<strong>Reflexión:</strong> " +
+          data.reflection +
+          "<br/><br/><strong>Aplicación:</strong> " +
+          data.application;
+        prayerStatusEl.textContent =
+          "Si esta palabra te habló, marcá el día como completado.";
+      } else {
+        prayerTitleEl.textContent = "Día " + day;
+        prayerVerseEl.textContent = "Contenido por definir.";
+        prayerBodyEl.textContent = "";
+      }
+
+      prayerCompleteBtn.disabled = false;
+    }
+
+    prayerCompleteBtn.addEventListener("click", () => {
+      if (!prayerState.currentDay) return;
+      prayerState.completedDays.add(prayerState.currentDay);
+      prayerStatusEl.textContent =
+        "Marcaste el día " + prayerState.currentDay + " como completado. 💛";
+      renderPrayerDays();
+    });
+
+    // -------- DATOS GYM --------
+    const gymDaysData = [
+      {
+        day: 1,
+        label: "Día 1 · Cola",
+        focus: "Glúteos y parte baja",
+        routine:
+          "4x15 sentadillas, 3x12 zancadas por pierna, 3x15 puente de glúteo.",
+        tip: "Espalda recta y abdomen firme."
+      },
+      {
+        day: 2,
+        label: "Día 2 · Brazos",
+        focus: "Bíceps, tríceps y hombros",
+        routine:
+          "3x12 flexiones apoyando rodillas, 3x12 fondos en silla, 3x12 elevaciones laterales.",
+        tip: "Mejor menos repeticiones bien hechas que muchas mal hechas."
+      },
+      {
+        day: 3,
+        label: "Día 3 · Piernas",
+        focus: "Piernas completas",
+        routine:
+          "4x15 sentadillas abiertas, 3x12 peso muerto liviano, 3x15 elevación de talones.",
+        tip: "Rodillas alineadas, no se vayan hacia adentro."
+      },
+      {
+        day: 4,
+        label: "Día 4 · Cintura y core",
+        focus: "Zona media y cintura",
+        routine:
+          "3x20 abdominales cortos, 3x 20–30s plancha, 3x20 bicicleta.",
+        tip: "No lleves toda la tensión al cuello; el foco es el abdomen."
+      },
+      {
+        day: 5,
+        label: "Día 5 · Full body suave",
+        focus: "Activación general",
+        routine:
+          "Circuito 3 vueltas: 10 sentadillas, 10 flexiones rodillas, 20s plancha, 20 saltitos suaves.",
+        tip: "Buscá un ritmo sostenible, sin apurarte."
+      }
+    ];
+
+    const gymDaysGrid = document.getElementById("gym-days-grid");
+    const gymTitleEl = document.getElementById("gym-title");
+    const gymMetaEl = document.getElementById("gym-meta");
+    const gymBodyEl = document.getElementById("gym-body");
+    const gymCompleteBtn = document.getElementById("gym-complete-btn");
+    const gymStatusEl = document.getElementById("gym-status");
+    const gymStreakEl = document.getElementById("gym-streak");
+
+    function renderGymDays() {
+      gymDaysGrid.innerHTML = "";
+      for (let day = 1; day <= 7; day++) {
+        const btn = document.createElement("button");
+        btn.className = "day-btn";
+        btn.dataset.day = day;
+        btn.innerHTML = `
+          <span>Día ${day}</span>
+          <span class="day-icon"></span>
+        `;
+        const iconSpan = btn.querySelector(".day-icon");
+
+        const data = gymDaysData.find((d) => d.day === day);
+
+        if (gymState.completedDays.has(day)) {
+          btn.classList.add("day-completed");
+          iconSpan.textContent = data ? "🏅" : "✅";
+        } else if (day === GYM_CURRENT_DAY) {
+          btn.classList.add("day-current");
+          iconSpan.textContent = data ? "🔥" : "✨";
+        } else if (day > GYM_CURRENT_DAY) {
+          btn.classList.add("day-future");
+          iconSpan.textContent = "🔒";
+        } else if (day < GYM_CURRENT_DAY) {
+          iconSpan.textContent = data ? "⚪" : "";
+        }
+
+        btn.addEventListener("click", () => handleGymDayClick(day));
+        gymDaysGrid.appendChild(btn);
+      }
+      gymStreakEl.textContent = gymState.completedDays.size;
+    }
+
+    function handleGymDayClick(day) {
+      if (day > GYM_CURRENT_DAY) {
+        alert("Ese día de rutina todavía no está activo.");
+        return;
+      }
+      const data = gymDaysData.find((d) => d.day === day);
+      gymState.currentDay = day;
+
+      if (data) {
+        gymTitleEl.textContent = data.label;
+        gymMetaEl.textContent = "Enfoque: " + data.focus;
+        gymBodyEl.innerHTML =
+          "<strong>Rutina:</strong> " +
+          data.routine +
+          "<br/><br/><strong>Tip técnico:</strong> " +
+          data.tip;
+        gymStatusEl.textContent =
+          "Cuando termines, marcá la rutina para ver el día en verde.";
+      } else {
+        gymTitleEl.textContent = "Día " + day + " · Rutina";
+        gymMetaEl.textContent = "Rutina pendiente de definir.";
+        gymBodyEl.textContent =
+          "Podés usar este día para caminar 20–30 minutos o movilidad suave.";
+      }
+
+      gymCompleteBtn.disabled = false;
+    }
+
+    gymCompleteBtn.addEventListener("click", () => {
+      if (!gymState.currentDay) return;
+      gymState.completedDays.add(gymState.currentDay);
+      gymStatusEl.textContent =
+        "Marcaste el día " + gymState.currentDay + " como completado. 🔥";
+      renderGymDays();
+    });
+
+    // -------- FINANZAS --------
+    const budgetInput = document.getElementById("budget-input");
+    const servicesInput = document.getElementById("services-input");
+    const dreamsInput = document.getElementById("dreams-input");
+    const debtsInput = document.getElementById("debts-input");
+    const stephyInput = document.getElementById("stephy-input");
+    const budgetWarning = document.getElementById("budget-warning");
+    const catEmoji = document.getElementById("cat-emoji");
+    const financeStatus = document.getElementById("finance-status");
+    const financeMessage = document.getElementById("finance-message");
+    const financePercent = document.getElementById("finance-percent");
+
+    const lockedInputs = [servicesInput, dreamsInput, debtsInput, stephyInput];
+
+    function isBudgetSet() {
+      const value = parseFloat(budgetInput.value);
+      return !isNaN(value) && value > 0;
+    }
+
+    function lockFinanceInputs(lock) {
+      lockedInputs.forEach((input) => {
+        if (lock) {
+          input.classList.add("cat-locked");
+        } else {
+          input.classList.remove("cat-locked");
+        }
+      });
+    }
+
+    function handleLockedInputFocus() {
+      if (!isBudgetSet()) {
+        budgetWarning.classList.add("visible");
+        alert("Primero debés agregar un valor en Presupuesto del mes.");
+        budgetInput.focus();
+      }
+    }
+
+    lockedInputs.forEach((input) => {
+      input.addEventListener("focus", handleLockedInputFocus);
+      input.addEventListener("input", updateFinanceMood);
+    });
+
+    budgetInput.addEventListener("input", () => {
+      const lock = !isBudgetSet();
+      lockFinanceInputs(lock);
+      if (!lock) {
+        budgetWarning.classList.remove("visible");
+      } else {
+        financePercent.textContent = "Uso del sueldo: 0%";
+      }
+      updateFinanceMood();
+    });
+
+    function updateFinanceMood() {
+      const budget = parseFloat(budgetInput.value) || 0;
+      const services = parseFloat(servicesInput.value) || 0;
+      const dreams = parseFloat(dreamsInput.value) || 0;
+      const debts = parseFloat(debtsInput.value) || 0;
+      const stephy = parseFloat(stephyInput.value) || 0;
+
+      if (!budget || budget <= 0) {
+        catEmoji.textContent = "😺";
+        financeStatus.textContent = "El gato mira tus números…";
+        financeMessage.textContent =
+          "Cuando el presupuesto está bien cuidado, el gato baila. Si se te va de las manos… se deprime.";
+        financePercent.textContent = "Uso del sueldo: 0%";
+        return;
+      }
+
+      const used = services + dreams + debts + stephy;
+      const percent = Math.min(Math.round((used / budget) * 100), 999);
+      financePercent.textContent = "Uso del sueldo: " + percent + "%";
+
+      if (percent <= 50) {
+        catEmoji.textContent = "💃";
+        financeStatus.textContent = "Al gato le encanta este equilibrio.";
+        financeMessage.textContent =
+          "Tenés aire para vivir, soñar y hasta ahorrar. Seguí así.";
+      } else if (percent <= 70) {
+        catEmoji.textContent = "🙂";
+        financeStatus.textContent = "El gato está tranquilo, pero atento.";
+        financeMessage.textContent =
+          "Vas bien, pero podés revisar gastos hormiga y ajustar un poco.";
+      } else if (percent <= 90) {
+        catEmoji.textContent = "😟";
+        financeStatus.textContent = "El gato se preocupa un poco.";
+        financeMessage.textContent =
+          "Casi todo el sueldo está comprometido. Pensá qué podés recortar sin lastimarte.";
+      } else {
+        catEmoji.textContent = "😿";
+        financeStatus.textContent = "El gato se pone triste con estos números.";
+        financeMessage.textContent =
+          "Estás usando casi todo (o más) del sueldo. No te culpes: usá esto como mapa para mejorar de a poco.";
+      }
+    }
+
+    // INIT
+    function init() {
+      renderPrayerDays();
+      renderGymDays();
+      lockFinanceInputs(true);
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,569 @@
+/* ===== RESET BÁSICO ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #020617;
+  /* negro azulado */
+  color: #e5e7eb;
+  /* gris muy claro */
+}
+
+/* CONTENEDOR GENERAL */
+
+.app-wrapper {
+  max-width: 480px;
+  /* ideal mobile */
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+}
+
+/* ========= PANTALLAS GENERALES ========= */
+
+.screen {
+  display: none;
+}
+
+.screen--active {
+  display: block;
+}
+
+/* ========= HOME (DARK) ========= */
+
+/* HEADER SUPERIOR */
+
+.app-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+/* TIRA DE DÍAS */
+
+.day-strip {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  background: #020617;
+  padding: 8px 6px 4px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+}
+
+.day-pill {
+  flex: 1;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 0;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  background: transparent;
+  color: #9ca3af;
+  cursor: pointer;
+}
+
+.day-pill--active {
+  background: #111827;
+  color: #f9fafb;
+}
+
+/* COLUMNA DE TARJETAS */
+
+.cards-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* TARJETAS DE HÁBITO */
+
+.habit-card {
+  background: #020617;
+  border-radius: 20px;
+  padding: 14px 14px 16px;
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.7);
+  border: 1px solid #020617;
+}
+
+/* CABECERA TARJETA */
+
+.habit-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.habit-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.45);
+}
+
+.habit-icon--blue {
+  background: radial-gradient(circle at 30% 30%, #3b82f6, #1d4ed8);
+}
+
+.habit-icon--orange {
+  background: radial-gradient(circle at 30% 30%, #f97316, #c2410c);
+  box-shadow: 0 0 12px rgba(248, 155, 72, 0.6);
+}
+
+/* pequeño glow al emoji dentro del icono */
+.habit-icon span {
+  filter: drop-shadow(0 0 6px rgba(15, 23, 42, 0.6));
+}
+
+.habit-text-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.habit-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+.habit-subtitle {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+/* MENSAJE MOTIVACIONAL */
+
+.habit-message {
+  font-size: 0.9rem;
+  color: #e5e7eb;
+  margin-bottom: 10px;
+}
+
+/* PROGRESO */
+
+.habit-progress-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #111827;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.25s ease-out;
+}
+
+.progress-fill--green {
+  background: linear-gradient(90deg, #22c55e, #38bdf8);
+}
+
+.progress-fill--orange {
+  background: linear-gradient(90deg, #f97316, #22c55e);
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.progress-percent {
+  font-size: 0.85rem;
+  color: #a7f3d0;
+  /* verde menta */
+}
+
+.link-button {
+  border: none;
+  background: none;
+  font-size: 0.85rem;
+  color: #38bdf8;
+  cursor: pointer;
+}
+
+/* ========= CALENDARIOS (ORAR LIGHT / GYM DARK) ========= */
+
+.calendar-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 32px;
+}
+
+.calendar-wrapper--pray {
+  background: radial-gradient(circle at top, #6ee7b7, #38bdf8);
+}
+
+.calendar-wrapper--gym {
+  background: #020617;
+}
+
+.calendar-header {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 4px 8px;
+}
+
+.back-button {
+  border: none;
+  background: transparent;
+  color: #f9fafb;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.calendar-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 999px;
+  background: url("https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=200") center/cover no-repeat;
+  border: 3px solid #f9fafb;
+  box-shadow: 0 10px 18px rgba(15, 23, 42, 0.45);
+}
+
+/* TARJETA PRINCIPAL */
+
+.calendar-card {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 12px;
+  border-radius: 26px;
+  padding: 18px 18px 20px;
+}
+
+.calendar-card--light {
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
+}
+
+.calendar-card--dark {
+  background: #020617;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
+}
+
+/* TOP DE LA TARJETA */
+
+.calendar-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.calendar-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+}
+
+.calendar-dot--orange {
+  background: #f97316;
+}
+
+.calendar-title {
+  flex: 1;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #020617;
+}
+
+.calendar-card--dark .calendar-title {
+  color: #e5e7eb;
+}
+
+.calendar-range {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* BARRA */
+
+.calendar-bar {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.calendar-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #22c55e, #38bdf8);
+  border-radius: 999px;
+  transition: width 0.25s ease-out;
+}
+
+.calendar-bar--dark {
+  background: #111827;
+}
+
+.calendar-bar-fill--gym {
+  background: linear-gradient(90deg, #f97316, #22c55e);
+}
+
+/* MENSAJE BAJO LA BARRA */
+
+.calendar-message {
+  font-size: 0.95rem;
+  text-align: center;
+  max-width: 85%;
+  margin: 14px auto 18px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: #0f172a;
+}
+
+.calendar-message--dark {
+  color: #e5e7eb;
+}
+
+/* ========= GRID DE DÍAS ========= */
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* BOTÓN BASE */
+
+.day-btn {
+  border: none;
+  border-radius: 14px;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease-out,
+    box-shadow 0.15s ease-out,
+    background 0.2s ease-out,
+    color 0.2s ease-out;
+}
+
+/* Hover suave para todos los días habilitados */
+.day-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+}
+
+/* ========== LIGHT (ORAR) ========== */
+
+/* Pendiente / futuro */
+.calendar-card--light .day-btn {
+  background: linear-gradient(145deg, #e5e7eb, #f9fafb);
+  color: #0f172a;
+  box-shadow: 0 4px 8px rgba(15, 23, 42, 0.08);
+  border: 1px solid #e5e7eb;
+}
+
+/* Completado (azul) */
+.calendar-card--light .day-btn--done {
+  background: linear-gradient(145deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  box-shadow: 0 6px 12px rgba(37, 99, 235, 0.4);
+  border: none;
+}
+
+/* Hoy (amarillo) */
+.calendar-card--light .day-btn--today {
+  background: linear-gradient(145deg, #facc15, #f97316);
+  color: #1f2937;
+  box-shadow: 0 6px 12px rgba(250, 204, 21, 0.45);
+  border: none;
+}
+
+/* Perdido (naranja suave) */
+.calendar-card--light .day-btn--missed {
+  background: linear-gradient(145deg, #fed7aa, #fdba74);
+  color: #7c2d12;
+  box-shadow: 0 4px 10px rgba(248, 113, 22, 0.3);
+  border: none;
+}
+
+/* ========== DARK (GYM) ========== */
+
+/* Pendiente / futuro */
+.calendar-card--dark .day-btn,
+.calendar-grid--dark .day-btn,
+.day-btn--dark {
+  background: linear-gradient(145deg, #0b1120, #020617);
+  color: #e5e7eb;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+  border: 1px solid #020617;
+}
+
+/* Completado (azul en dark) */
+.calendar-card--dark .day-btn--done-dark {
+  background: linear-gradient(145deg, #1d4ed8, #2563eb);
+  color: #e5e7eb;
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.6);
+  border: none;
+}
+
+/* Hoy (amarillo cálido en dark) */
+.calendar-card--dark .day-btn--today-dark {
+  background: linear-gradient(145deg, #facc15, #f97316);
+  color: #111827;
+  box-shadow: 0 6px 14px rgba(250, 204, 21, 0.65);
+  border: none;
+}
+
+/* Perdido (naranja fuerte en dark) */
+.calendar-card--dark .day-btn--missed-dark {
+  background: linear-gradient(145deg, #9a3412, #ea580c);
+  color: #fef3c7;
+  box-shadow: 0 6px 14px rgba(234, 88, 12, 0.6);
+  border: none;
+}
+
+/* ========= RESUMEN ========= */
+
+.summary-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 20px;
+}
+
+.summary-card--light {
+  background: #f8fafc;
+}
+
+.summary-card--dark {
+  background: #020617;
+  border: 1px solid #111827;
+}
+
+.summary-pie {
+  width: 70px;
+  height: 70px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* fondo por defecto, luego JS lo actualiza */
+.summary-pie--blue {
+  background: conic-gradient(#2563eb 0 65%, #93c5fd 65% 100%);
+}
+
+.summary-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.summary-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.07em;
+  color: #6b7280;
+}
+
+.summary-card--dark .summary-label {
+  color: #9ca3af;
+}
+
+.summary-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #020617;
+}
+
+.summary-card--dark .summary-value {
+  color: #e5e7eb;
+}
+
+/* ========= CRONOGRAMA CASA ========= */
+
+.habit-card--finance {
+  text-align: center;
+  padding: 24px 16px;
+  background: #020617;
+  /* Same dark bg */
+}
+
+.finance-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.habit-icon--green-home {
+  width: 56px;
+  height: 56px;
+  font-size: 1.8rem;
+  background: radial-gradient(circle at 30% 30%, #4ade80, #16a34a);
+  /* Green gradient */
+  box-shadow: 0 0 16px rgba(74, 222, 128, 0.4);
+  margin-bottom: 4px;
+}
+
+.finance-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #f9fafb;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.finance-subtitle {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  text-transform: uppercase;
+  line-height: 1.4;
+  max-width: 280px;
+  margin: 0 auto;
+  font-weight: 500;
+}
+
+.finance-link {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #38bdf8;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.finance-link:hover {
+  transform: translateX(4px);
+}
